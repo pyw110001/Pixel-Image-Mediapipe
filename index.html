@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 交互式有序抖动图像效果 (3D Interactive Ordered Dithering)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- WebGL 渲染画布 -->
+  <canvas class="webgl"></canvas>
+
+  <!-- 隐藏的文件上传控件，可通过 Tweakpane 中的按钮点击触发 -->
+  <input type="file" id="image-upload" accept="image/*" style="display: none;">
+
+  <!-- 摄像头预览与调试图层 -->
+  <div id="camera-container" style="position: absolute; bottom: 16px; left: 16px; width: 160px; height: 120px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 10; border: 2px solid #FF715B; display: none;">
+    <video id="webcam" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);"></video>
+    <canvas id="webcam-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: scaleX(-1);"></canvas>
+  </div>
+
+  <!-- 拖拽文件上传遮罩提示 -->
+  <div class="dropzone-overlay" id="dropzone">
+    <div class="dropzone-box">
+      <!-- 拖拽上传云图标 -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+      </svg>
+      <h2>松开鼠标以应用图片</h2>
+      <p>拖拽任何 JPG, PNG, WEBP 图片到此处即可转换</p>
+    </div>
+  </div>
+
+  <!-- 核心逻辑脚本 -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
